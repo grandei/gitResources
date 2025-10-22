@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Development Workflow Guide</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #f3f4f6;
+      --text: #1f2937;
+      --accent: #dbeafe;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
+      background: var(--secondary);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    main {
+      max-width: 900px;
+      background: white;
+      margin: 2rem auto;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      border-left: 5px solid var(--primary);
+      padding-left: 10px;
+      margin-top: 2rem;
+      color: var(--primary);
+    }
+
+    pre {
+      background: var(--accent);
+      padding: 0.75rem;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+
+    code {
+      font-family: monospace;
+      color: var(--text);
+    }
+
+    ul, ol {
+      padding-left: 1.25rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 0.5rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--accent);
+    }
+
+    /* GIF styling */
+    .gif-container {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .gif {
+      max-width: 620px;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.12);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .gif-caption {
+      font-size: 0.9rem;
+      color: #444;
+      max-width: 520px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      padding: 2rem 0;
+      color: #555;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 1rem;
+        margin: 1rem;
+      }
+
+      header h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Web Development Workflow Guide</h1>
+    <p>A step-by-step process for collaborative web projects</p>
+  </header>
+
+  <main>
+    <section id="resources">
+      <h2>Resources Needed</h2>
+      <ul>
+        <li><strong>Visual Studio Code (VS Code)</strong> — Download from <a href="https://code.visualstudio.com" target="_blank">code.visualstudio.com</a></li>
+        <li><strong>Extensions:</strong> Live Preview, Live Server</li>
+        <li><strong>Git</strong> — Check installation:
+          <pre><code>git --version</code></pre>
+          If not found, install from <a href="https://git-scm.com/downloads" target="_blank">git-scm.com/downloads</a>
+        </li>
+        <li><strong>GitHub Account</strong> — Create one at <a href="https://github.com" target="_blank">github.com</a></li>
+      </ul>
+    </section>
+
+    <section id="understanding">
+      <h2>Understanding Git</h2>
+      <p>
+        <strong>Git</strong> is a version control system that tracks file changes and helps developers collaborate.
+        <strong>GitHub</strong> hosts repositories online, making it easy for teams to share and update projects.
+      </p>
+      <p>
+        You’ll use Git to sync your local files with the GitHub repository managed by your <strong>lead developer</strong>.
+      </p>
+    </section>
+
+    <section id="clone">
+      <h2>Step 1: Clone the Repository</h2>
+      <ol>
+        <li>Open VS Code.</li>
+        <li>Open the terminal (<em>View → Terminal</em>) and click in the terminal.</li>
+        <li>In VS Code, open and navigate to your desired folder (or use File->Open Folder):
+          <pre><code>cd Documents</code></pre>
+        </li>
+        <li>Copy the repository link provided by your <strong>lead developer</strong>.
+          <strong>Add a GIF to your project (optional):</strong>
+         <div class="gif-container">
+       
+                <img src="images/githubLink.gif" alt="Demo" class="gif">
+        
+         </div>
+ </li>
+
+        <li>Clone the repo:
+          <pre><code>git clone &lt;githubLink&gt;</code></pre>
+          Example:
+          <pre><code>git clone https://github.com/ExampleOrg/WebProject.git</code></pre>
+        </li>
+        <li>Open the cloned folder in VS Code.</li>
+      </ol>
+    </section>
+
+    <section id="branch">
+      <h2>Step 2: Create a New Branch</h2>
+      <ol>
+        <li>Never work directly on the <strong>main</strong> branch.</li>
+        <li>Create your own branch:
+          <pre><code>git checkout -b branchName</code></pre>
+          Example:
+          <pre><code>git checkout -b feature-homepage</code></pre>
+        </li>
+      </ol>
+    </section>
+
+    <section id="edit">
+      <h2>Step 3: Make and Save Your Changes</h2>
+      <ul>
+        <li>Edit HTML, CSS, and JS files in VS Code.</li>
+        <li>Use Live Server or Live Preview to test changes.</li>
+        <li>Save often and test locally before pushing.</li>
+      </ul>
+    </section>
+
+    <section id="push">
+      <h2>Step 4: Push Your Work to GitHub</h2>
+      <ol>
+        <li>Stage changes:
+          <pre><code>git add .</code></pre>
+        </li>
+        <li>Commit with a short message:
+          <pre><code>git commit -m "Describe your update"</code></pre>
+          Example:
+          <pre><code>git commit -m "Added footer section with contact info"</code></pre>
+        </li>
+        <li>Push your branch:
+          <pre><code>git push -u origin branchName</code></pre>
+          Example:
+          <pre><code>git push -u origin feature-homepage</code></pre>
+        </li>
+      </ol>
+    </section>
+
+    <section id="pr">
+      <h2>Step 5: Create a Pull Request</h2>
+      <ol>
+        <li>Go to the project’s GitHub page.</li>
+        <li>Click <strong>“Compare & Pull Request”</strong>.</li>
+        <li>Add a short summary of your updates.</li>
+        <li>Click <strong>“Create Pull Request.”</strong></li>
+        <li>Your <strong>lead developer</strong> will review and merge your branch into the main project.</li>
+      </ol>
+    </section>
+
+    <section id="update">
+      <h2>Step 6: Update Your Local Copy</h2>
+      <ol>
+        <li>Switch to the main branch:
+          <pre><code>git checkout main</code></pre>
+        </li>
+        <li>Pull the latest updates:
+          <pre><code>git pull origin main</code></pre>
+        </li>
+        <li>Switch back to your branch:
+          <pre><code>git checkout branchName</code></pre>
+        </li>
+        <li>Merge updates:
+          <pre><code>git merge main</code></pre>
+        </li>
+      </ol>
+    </section>
+
+    <section id="commands">
+      <h2>Quick Command Reference</h2>
+      <table>
+        <tr><th>Action</th><th>Command</th></tr>
+        <tr><td>Clone a project</td><td><code>git clone &lt;githubLink&gt;</code></td></tr>
+        <tr><td>Create a new branch</td><td><code>git checkout -b branchName</code></td></tr>
+        <tr><td>Stage changes</td><td><code>git add .</code></td></tr>
+        <tr><td>Commit changes</td><td><code>git commit -m "message"</code></td></tr>
+        <tr><td>Push to GitHub</td><td><code>git push -u origin branchName</code></td></tr>
+        <tr><td>Pull latest updates</td><td><code>git pull origin main</code></td></tr>
+        <tr><td>Switch branches</td><td><code>git checkout branchName</code></td></tr>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Web Development Workflow Guide | Maintained by Mr. Grande
+  </footer>
+</body>
+</html>
